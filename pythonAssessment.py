@@ -46,7 +46,7 @@ def calculate_average_word_length(text):
 
 def count_paragraphs(text):
     if not text.strip():
-        return 0
+        return 1
 
     paragraphs = re.split(r"\n\s*\n", text.strip())
 
@@ -54,6 +54,9 @@ def count_paragraphs(text):
 
 
 def count_sentences(text):
+    if not text.strip():
+        return 1
+
     sentences = re.findall(r"[^.!?]+[.!?]+|[^.!?]+$", text)
 
     return len([s for s in sentences if s.strip()])
